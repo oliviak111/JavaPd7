@@ -7,24 +7,25 @@ class Main {
 
   void init(){
 
-    // This example we are substituting vowels
+
+    // This example we are substituting every other characters
     // with unicode characters
-    char[] sub = new char[5];
-    sub[0] = 'a';
-    sub[1] = 'e';
-    sub[2] = 'i';
-    sub[3] = 'o';
-    sub[4] = 'u';
+    char[] sub = new char[x+2];
+    sub[0] = (char)(x+2);
+    sub[1] = (char)(x+4);
+    sub[2] = (char)(x+6);
+    sub[3] = (char)(x+8);
+    sub[4] = (char)(x+10);
 
-    char[] sub2 = new char[5];
-    sub2[0] = '\u2663';  // Club
-    sub2[1] = '\u2660';  // Heart
-    sub2[2] = '\u2665';  // Spade
-    sub2[3] = '\u2666';  // Diamond
-    sub2[4] = '\u2836';  // Bralle symbol
+    char[] sub2 = new char[x+2];
+    sub2[0] = '\u3131';  //
+    sub2[1] = '\u2020';  //
+    sub2[2] = '\u2660';  //
+    sub2[3] = '\u2829';  //
+    sub2[4] = '\ua23e';  //
 
-    print(indexOf('e',sub));
-    print(indexOf('\u2836',sub2));
+    print(indexOf((char)(x+2),sub));
+    print(indexOf('\u3131',sub2));
     
     String file = Input.readFile("Original.txt");
     String encodedMsg = subEncryption(file,sub,sub2);
@@ -38,7 +39,7 @@ class Main {
 
   String subEncryption(String s, char[] sub, char[] sub2){
     String bld="";
-    char ch ='\0';
+    char ch = txt.charAt(x);
     int index=0;
     for(int x=0; x<=s.length()-1; x++){
       ch=s.charAt(x);
