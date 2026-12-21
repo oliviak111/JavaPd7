@@ -8,21 +8,23 @@ class Main {
   void init(){
 
 
+
+    
     // This example we are substituting every other characters
     // with unicode characters
-    char[] sub = new char[x+2];
-    sub[0] = (char)(x+2);
-    sub[1] = (char)(x+4);
-    sub[2] = (char)(x+6);
-    sub[3] = (char)(x+8);
-    sub[4] = (char)(x+10);
+    char[] sub = new char[x];
+    sub[x] = (char)(x+2);
+    sub[x+2] = (char)(x+2);
+    sub[x+4] = (char)(x+2);
+    sub[x+6] = (char)(x+2);
+    sub[x+8] = (char)(x+2);
 
     char[] sub2 = new char[x+2];
-    sub2[0] = '\u3131';  //
-    sub2[1] = '\u2020';  //
-    sub2[2] = '\u2660';  //
-    sub2[3] = '\u2829';  //
-    sub2[4] = '\ua23e';  //
+    sub2[x] = '\u3131';  //
+    sub2[x+2] = '\u2020';  //
+    sub2[x+4] = '\u2660';  //
+    sub2[x+6] = '\u2829';  //
+    sub2[x+8] = '\ua23e';  //
 
     print(indexOf((char)(x+2),sub));
     print(indexOf('\u3131',sub2));
@@ -37,12 +39,59 @@ class Main {
     
   }
 
+  String caesar(String h, char[] subs, char[] subs2){
+    String bld="";
+
+    for(int x=0; x<=h.length()-1; x++){
+      ch=h.charAt(x);
+      int ascii = (int)ch;
+      if(ascii == 97){
+        ascii = 99;
+      }
+      else if(ascii == 98){
+        ascii = 100;
+      }
+      else if(ascii == 99){
+        ascii = 101;
+      }
+      else if(ascii == 100){
+        ascii = 102;
+      }
+      else if(ascii == 101){
+        ascii = 103;
+      }
+      else if(ascii == 102){
+        ascii = 104;
+      }
+      else if(ascii == 103){
+        ascii = 105;
+      }
+      else if(ascii == 104){
+        ascii = 106;
+      }
+      else if(ascii == 105){
+        ascii = 107;
+      }
+      else if(ascii == 106){
+        ascii = 108;
+      }
+      else if(ascii == 107){
+        ascii = 109;
+      }
+      else{
+        ascii += 2;
+      }
+      build += (char)ascii;
+    }
+    return bld;
+  }
+
   String subEncryption(String s, char[] sub, char[] sub2){
     String bld="";
-    char ch = txt.charAt(x);
+    char ch = s.charAt(x);
     int index=0;
     for(int x=0; x<=s.length()-1; x++){
-      ch=s.charAt(x);
+      ch= s.charAt(x);
       index=indexOf(ch,sub);
       if(index!=-1){
         bld+=sub2[index];
