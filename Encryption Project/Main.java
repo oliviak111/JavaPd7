@@ -68,24 +68,15 @@ class Main {
     print(indexOf('\u3131',sub2));
     
     String file = Input.readFile("Original.txt");
-    String caesarMsg = caesar(file,sub,sub2);
-    String encodedMsg = subEncryption(caesarMsg, sub, sub2);
-    String bld = "";
-    for(int x = 2; x < encodedMsg.length()-1;x+=2){
-      bld += encodedMsg.substring(x,x+2);
-    }
-    bld += encodedMsg.substring(0,2);
-    Input.writeFile("Encode.txt",bld);
-
-  
-    
-    
+    String encodedMsg = subEncryption(file, sub, sub2);
   }
-//caesar cipher by 2
-  String caesar(String h, char[] subs, char[] subs2){
+
+
+    //caesar cipher by 2
+    String caesar(String h, char[] subs, char[] subs2){
     String bld="";
 
-    for(int x=0; x<=h.length()-1; x++){
+    for(int x=0; x<= h.length()-1; x++){
       char ch = h.charAt(x);
       int ascii = (int)ch;
       if(ascii == 90){
@@ -126,6 +117,15 @@ class Main {
     }
     return bld;
   }
+
+  String split(String txt){
+    String bld="";
+    int mdpt = txt.length()/2;
+    String half = txt.substring(0,mdpt);
+    String ohalf = txt.substring(mdpt);
+    return ohalf;
+  }
+
   
   int indexOf(char ch, char[] arry){
     for(int x=0; x<=arry.length-1; x++){
