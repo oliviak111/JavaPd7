@@ -68,11 +68,16 @@ class Main {
     print(indexOf('\u3131',sub2));
     
     String file = Input.readFile("Original.txt");
-    String encodedMsg = subEncryption(file,sub,sub2);
-    Input.writeFile("Encode.txt",encodedMsg);
+    String caesarMsg = caesar(file,sub,sub2);
+    String encodedMsg = subEncryption(caesarMsg, sub, sub2);
+    String bld = "";
+    for(int x = 2; x < encodedMsg.length()-1;x+=2){
+      bld += encodedMsg.substring(x,x+2);
+    }
+    bld += encodedMsg.substring(0,2);
+    Input.writeFile("Encode.txt",bld);
 
-    String decodedMsg = subEncryption(encodedMsg, sub2, sub);
-    Input.writeFile("Decode.txt", decodedMsg);
+  
     
     
   }
@@ -102,6 +107,7 @@ class Main {
     }
     return bld;
   }
+
 
   String subEncryption(String s, char[] sub, char[] sub2){
     String bld="";
@@ -133,5 +139,7 @@ class Main {
     int range = upper - lower;
     return (int)(Math.random()*range+lower);
   }
+  
+
 
 }
